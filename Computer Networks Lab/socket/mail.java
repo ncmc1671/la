@@ -1,5 +1,4 @@
 import java.io.*;
-import java.time.LocalDateTime;
 import javax.net.ssl.*;
 import java.util.*;
 
@@ -37,7 +36,7 @@ public class mail {
             System.out.println("SERVER: " + br.readLine());
         send("MAIL FROM:<s2310476140@ru.ac.bd>\r\n");
             System.out.println("SERVER: " + br.readLine());
-        send("RCPT TO:<asif@ru.ac.bd>\r\n");
+        send("RCPT TO:<tstimecode@gmail.com>\r\n");
             System.out.println("SERVER: " + br.readLine());
         send("DATA\r\n");
             System.out.println("SERVER: " + br.readLine());
