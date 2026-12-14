@@ -1,0 +1,117 @@
+INTER VLAN ROUTING
+
+pc1:vlan 10
+IP Address:       192.168.10.2
+Subnet Mask:      255.255.255.0
+Default Gateway:  192.168.10.1
+pc2:vlan 20
+IP Address:       192.168.20.2
+Subnet Mask:      255.255.255.0
+Default Gateway:  192.168.20.1
+pc3:vlan 10
+IP Address:       192.168.10.3
+Subnet Mask:      255.255.255.0
+Default Gateway:  192.168.10.1s
+pc4:vlan 20
+IP Address:       192.168.20.3
+Subnet Mask:      255.255.255.0
+Default Gateway:  192.168.20.1
+
+switch1:
+
+enable
+configure terminal
+
+vlan 10
+name VLAN10
+exit
+
+vlan 20
+name VLAN20
+exit
+interface fastEthernet 0/1
+switchport mode access
+switchport access vlan 10
+exit
+
+interface fastEthernet 0/2
+switchport mode access
+switchport access vlan 20
+exit
+
+interface fastEthernet 0/24
+switchport mode trunk
+exit
+end
+write memory
+
+switch2:
+
+enable
+configure terminal
+hostname SW2
+
+! VLAN creation
+vlan 10
+name VLAN10
+exit
+
+vlan 20
+name VLAN20
+exit
+
+! PC3 - VLAN 10
+interface fastEthernet 0/1
+switchport mode access
+switchport access vlan 10
+exit
+
+! PC4 - VLAN 20
+interface fastEthernet 0/2
+switchport mode access
+switchport access vlan 20
+exit
+
+! Trunk connection to SW1
+interface fastEthernet 0/24
+switchport mode trunk
+exit
+
+! Router G0/0 - VLAN 10
+interface fastEthernet 0/23
+switchport mode access
+switchport access vlan 10
+exit
+
+! Router G0/1 - VLAN 20
+interface fastEthernet 0/22
+switchport mode access
+switchport access vlan 20
+exit
+
+end
+write memory
+
+
+
+
+router:
+
+enable
+configure terminal
+hostname R1
+
+! VLAN 10 Gateway
+interface gigabitEthernet 0/0
+ip address 192.168.10.1 255.255.255.0
+no shutdown
+exit
+
+! VLAN 20 Gateway
+interface gigabitEthernet 0/1
+ip address 192.168.20.1 255.255.255.0
+no shutdown
+exit
+
+end
+write memory
